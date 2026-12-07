@@ -37,7 +37,7 @@ async function renderSummary() {
 /* ---------- tables ---------- */
 const PNL_COLS = ["W-1 PNL", "W-2 PNL"];
 const TAG = { OBJ: "c-green", POT: "c-blue", BH: "c-yellow", "BE BH": "c-pink" };
-const LONG = ["Last Call Summary", "Last Call (1-liner)", "Comments/Bucket"];
+const LONG = ["Last Call Summary", "Last Call (1-liner)"];
 function cellClass(h, v) {
   if (PNL_COLS.includes(h)) { const n = num(v); if (n === null) return ""; return n > 5 ? "c-green" : n >= 0 ? "c-yellow" : "c-red"; }
   if (h === "PNL Tag") return TAG[v] || "";
@@ -55,7 +55,7 @@ async function renderTable(file) {
   const numeric = H.map((_, i) => rows.filter(r => r[i] !== "").every(r => num(r[i]) !== null || dmy(r[i]) !== null));
   let sortCol = -1, dir = 1, q = "";
   el.innerHTML = `<div class="tools"><input type="search" id="q" placeholder="Search sellers, GLs, comments…"><span class="count" id="cnt"></span></div>
-    <div class="wrap"><table><thead><tr>${H.map((h, i) => `<th data-i="${i}">${esc(h)}<span class="arr"></span></th>`).join("")}</tr></thead><tbody id="tb"></tbody></table></div>`;
+    <div class="wrap"><table><thead><tr>${H.map((h, i) => `<th data-i="${i}"><span class="h">${esc(h)}<span class="arr"></span></span></th>`).join("")}</tr></thead><tbody id="tb"></tbody></table></div>`;
   const tb = document.getElementById("tb");
   const key = (v, i) => numeric[i] ? (num(v) ?? dmy(v) ?? -Infinity) : String(v).toLowerCase();
   function draw() {
