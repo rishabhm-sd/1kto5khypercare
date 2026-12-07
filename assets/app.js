@@ -37,7 +37,7 @@ async function renderSummary() {
 /* ---------- tables ---------- */
 const PNL_COLS = ["W-1 PNL", "W-2 PNL"];
 const TAG = { OBJ: "c-green", POT: "c-blue", BH: "c-yellow", "BE BH": "c-pink" };
-const LONG = ["Last Call Summary", "Comments/Bucket"];
+const LONG = ["Last Call Summary", "Last Call (1-liner)", "Comments/Bucket"];
 function cellClass(h, v) {
   if (PNL_COLS.includes(h)) { const n = num(v); if (n === null) return ""; return n > 5 ? "c-green" : n >= 0 ? "c-yellow" : "c-red"; }
   if (h === "PNL Tag") return TAG[v] || "";
