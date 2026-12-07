@@ -42,6 +42,8 @@ function cellClass(h, v) {
   if (PNL_COLS.includes(h)) { const n = num(v); if (n === null) return ""; return n > 5 ? "c-green" : n >= 0 ? "c-yellow" : "c-red"; }
   if (h === "PNL Tag") return TAG[v] || "";
   if (h === "Revival Status") return v === "NA" ? "c-brown" : v === "Revived" ? "c-green" : "";
+  if (h === "Comments/Bucket") { const t = String(v).toLowerCase();
+    return t.includes("churn") ? "c-maroon" : t.includes("restart") ? "c-green" : t.includes("pipeline") ? "c-blue" : t.includes("no confirm") ? "c-tan" : ""; }
   return "";
 }
 async function renderTable(file) {
